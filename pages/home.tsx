@@ -4,10 +4,13 @@ import { UserContext } from '../provider/provider';
 function Home() {
 
   const navigate = useNavigate();
-  const { username, setUsername } = useContext(UserContext);
- 
+  const context = useContext(UserContext);
+  if(!context){
+    throw new Error("Home must be used inside useprovider")
+  }
+ const {username,setUsername}=context;
 
-function handleLogout() {
+function handleLogout():void {
   setUsername('');
   localStorage.removeItem('username');
   navigate('/');

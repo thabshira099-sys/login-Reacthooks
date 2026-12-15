@@ -1,18 +1,23 @@
 import { useState,useContext } from 'react';
+import type {  SyntheticEvent } from 'react';
 import {useNavigate} from 'react-router-dom';
 import { UserContext } from '../provider/provider';
 
 function Login() {
 
 
-  const {username, setUsername} = useContext(UserContext);
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
+  const context = useContext(UserContext);
+  if(!context){
+    throw new Error("login is must provide inside the useProvider ");
+  }
+  const {username,setUsername}=context;
+  const [password, setPassword] = useState<string>('');
+  const [loading, setLoading] = useState<boolean>(false);
+  const [message, setMessage] = useState<string>('');
   const navigate = useNavigate();
 
 
- function handleLogin(e) {
+ function handleLogin(e: SyntheticEvent<HTMLFormElement>):void {
   e.preventDefault();
 
   setLoading(true);

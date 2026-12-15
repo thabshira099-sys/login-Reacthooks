@@ -7,7 +7,7 @@ import UserProvider from '../provider/provider';
 import './index.css';
 
 ReactDOM.createRoot(
-  document.getElementById('root')
+  document.getElementById('root')!
 ).render(
 
   <BrowserRouter>
